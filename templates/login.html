@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 10px;">Iniciar Sesión</h2>
+    <p style="text-align: center; color: #777; font-size: 14px; margin-bottom: 25px;">Bienvenido de nuevo a Trusberss</p>
+
+    <form action="/login" method="POST">
+        <label style="font-size: 13px; font-weight: bold;">Correo Electrónico:</label>
+        <input type="email" name="email" placeholder="tu@correo.com" required
+               style="width: 100%; padding: 12px; margin: 8px 0 20px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+
+        <label style="font-size: 13px; font-weight: bold;">Contraseña:</label>
+        <input type="password" name="password" placeholder="********" required
+               style="width: 100%; padding: 12px; margin: 8px 0 25px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+
+        <button type="submit" style="width: 100%; background: #2196F3; color: white; padding: 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px;">
+            ENTRAR
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px; font-size: 13px;">
+        ¿No tienes cuenta? <a href="/register" style="color: #2196F3; text-decoration: none; font-weight: bold;">Regístrate aquí</a>
+    </div>
+</div>
+{% endblock %}

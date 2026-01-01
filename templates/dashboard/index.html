@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 30px;">
+    <h1 style="color: #1a1a1a; margin-bottom: 5px;">Hola, {{ user.username }} 👋</h1>
+    <p style="color: #666; font-size: 14px;">Bienvenido a tu panel de inversión en Trusberss.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+    <div style="background: #1a1a1a; color: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <small style="opacity: 0.8;">Capital Invertido</small>
+        <h2 style="margin: 5px 0; color: #2196F3;">${{ user.invested_capital }}</h2>
+    </div>
+    <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee;">
+        <small style="color: #888;">Saldo Retirable</small>
+        <h2 style="margin: 5px 0; color: #2ecc71;">${{ user.withdrawable_balance }}</h2>
+    </div>
+</div>
+
+<div style="background: #e3f2fd; padding: 20px; border-radius: 15px; border: 2px dashed #2196F3; text-align: center;">
+    <h3 style="margin-top: 0; color: #0d47a1;">🚀 Crece tu Red</h3>
+    <p style="font-size: 13px; color: #1565c0;">Copia tu link y gana el 15% de tus invitados directos.</p>
+
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <input type="text" id="inviteLink" readonly
+               value="http://tusistema.com/register?ref={{ user.id }}"
+               style="flex: 1; padding: 12px; border: 1px solid #bbdefb; border-radius: 8px; font-size: 13px; background: white;">
+        <button onclick="copyLink()" style="background: #2196F3; color: white; border: none; padding: 0 20px; border-radius: 8px; cursor: pointer; font-weight: bold;">
+            Copiar
+        </button>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px;">
+    <a href="/recharge" style="text-decoration: none; background: #2196F3; color: white; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold;">
+        📥 Recargar
+    </a>
+    <a href="/withdraw" style="text-decoration: none; background: #1a1a1a; color: white; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold;">
+        📤 Retirar
+    </a>
+</div>
+
+<script>
+function copyLink() {
+    var copyText = document.getElementById("inviteLink");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("¡Link copiado! Envíalo a tus referidos.");
+}
+</script>
+{% endblock %}

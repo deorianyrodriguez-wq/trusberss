@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="text-center mb-4">Niveles VIP</h2>
+    <div class="row">
+        {% for level, data in vip_levels.items() %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">VIP {{ level }}</h5>
+                    <p class="card-text">Costo: ${{ data.cost }}</p>
+                    {% if g.user.vip_level >= level %}
+                        <button class="btn btn-success" disabled>Desbloqueado</button>
+                    {% elif g.user.invested_capital >= data.cost %}
+                        <a href="{{ url_for('user.upgrade_vip', level=level) }}" class="btn btn-primary">Desbloquear</a>
+                    {% else %}
+                        <a href="{{ url_for('user.recharge') }}" class="btn btn-secondary">Recargar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

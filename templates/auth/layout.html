@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trusberss - Inversión Inteligente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #f4f7f6; color: #333; }
+        nav { background: #1a1a1a; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: #bbb; text-decoration: none; margin: 0 10px; font-size: 14px; font-weight: 500; }
+        nav a:hover { color: #2196F3; }
+        .logo { font-size: 22px; font-weight: bold; color: #2196F3; }
+
+        .user-bar { background: #fff; padding: 10px; display: flex; justify-content: center; gap: 20px; border-bottom: 2px solid #2196F3; font-size: 14px; }
+        .container { padding: 20px; max-width: 900px; margin: auto; min-height: 70vh; }
+
+        footer { background: #eee; padding: 30px; text-align: center; font-size: 12px; margin-top: 40px; }
+        .rules { display: flex; justify-content: center; gap: 15px; margin: 10px 0; color: #666; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">TRUSBERSS</div>
+    <div>
+        {% if session['user_id'] %}
+            <a href="/dashboard">Inicio</a>
+            <a href="/history">Historial</a>
+            <a href="/my-team">Mi Equipo</a>
+            <a href="/vip">VIP</a>
+            <a href="/withdraw" style="color: #2ecc71;">Retirar</a>
+
+            {% if session['user_role'] == 'admin' %}
+                <a href="/admin/panel" style="color: #f1c40f;">ADMIN</a>
+            {% endif %}
+
+            <a href="/logout" style="margin-left: 20px; color: #ff5252;">Salir</a>
+        {% else %}
+            <a href="/login">Entrar</a>
+            <a href="/register">Registrarse</a>
+        {% endif %}
+    </div>
+</nav>
+
+{% if user %}
+<div class="user-bar">
+    <span>Capital: <strong>${{ user.invested_capital }}</strong></span>
+    <span>Retirable: <strong style="color: #2ecc71;">${{ user.withdrawable_balance }}</strong></span>
+    <span>Nivel: <strong>VIP {{ user.vip_level }}</strong></span>
+</div>
+{% endif %}
+
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div style="background: #d4edda; padding: 10px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #c3e6cb; text-align: center;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <p><strong>Trusberss Official</strong></p>
+    <div class="rules">
+        <span>3% Comisión</span> | <span>1 Retiro/Día</span> | <span>Red BEP20</span>
+    </div>
+    <a href="/support" style="color: #2196F3; text-decoration: none;">Contactar Soporte</a>
+    <p style="margin-top: 15px; opacity: 0.6;">© 2025 - Gestión de Activos República Dominicana</p>
+</footer>
+
+</body>
+</html>

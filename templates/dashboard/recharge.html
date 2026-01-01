@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #1a1a1a;">Recargar Cuenta</h2>
+    <p style="text-align: center; color: #666; font-size: 14px;">Sigue los pasos para activar tu capital de inversión.</p>
+
+    <div style="background: #f8f9fa; border: 1px solid #e0e0e0; padding: 15px; border-radius: 10px; margin-top: 20px;">
+        <label style="font-size: 12px; font-weight: bold; color: #2196F3;">DIRECCIÓN USDT (RED BEP20):</label>
+        <div style="display: flex; gap: 10px; margin-top: 5px;">
+            <input type="text" id="walletAddr" value="TU_BILLETERA_AQUI" readonly
+                   style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: monospace; font-size: 12px;">
+            <button onclick="copyWallet()" style="background: #1a1a1a; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">Copiar</button>
+        </div>
+        <p style="color: #d32f2f; font-size: 11px; margin-top: 10px;">⚠️ <strong>IMPORTANTE:</strong> Solo envía USDT por la red <strong>Binance Smart Chain (BEP20)</strong>. Otras redes causarán pérdida permanente.</p>
+    </div>
+
+    <form action="/submit-recharge" method="POST" enctype="multipart/form-data" style="margin-top: 25px;">
+        <label style="font-size: 13px; font-weight: bold;">Monto Enviado (USDT):</label>
+        <input type="number" name="amount" step="0.01" placeholder="Ej: 100.00" required
+               style="width: 100%; padding: 12px; margin: 8px 0 20px 0; border: 1px solid #ddd; border-radius: 8px;">
+
+        <label style="font-size: 13px; font-weight: bold;">Comprobante de Pago (Foto/Captura):</label>
+        <input type="file" name="screenshot" accept="image/*" required
+               style="width: 100%; padding: 10px; margin: 8px 0 20px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 12px;">
+
+        <button type="submit" style="width: 100%; background: #2196F3; color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px;">
+            INFORMAR DEPÓSITO
+        </button>
+    </form>
+</div>
+
+<script>
+function copyWallet() {
+    var copyText = document.getElementById("walletAddr");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("Dirección copiada. Asegúrate de usar la red BEP20.");
+}
+</script>
+{% endblock %}

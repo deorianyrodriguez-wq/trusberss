@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: auto;">
+    <h2 style="text-align: center; color: #1a1a1a;">Mi Historial de Movimientos</h2>
+
+    <div style="overflow-x: auto; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="background: #2196F3; color: white;">
+                    <th style="padding: 15px;">Fecha</th>
+                    <th style="padding: 15px;">Tipo</th>
+                    <th style="padding: 15px;">Monto</th>
+                    <th style="padding: 15px;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px; font-size: 13px;">{{ tx.date }}</td>
+                    <td style="padding: 12px; font-weight: bold;">{{ tx.type }}</td>
+                    <td style="padding: 12px; color: {{ 'red' if tx.amount < 0 else 'green' }};">
+                        {{ "$" if tx.amount >= 0 else "-$" }}{{ tx.amount | abs }}
+                    </td>
+                    <td style="padding: 12px;">
+                        <span style="padding: 4px 8px; border-radius: 20px; font-size: 11px; background: {{ '#d4edda' if tx.status == 'aprobado' else '#fff3e0' }};">
+                            {{ tx.status | upper }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="padding: 20px; text-align: center; color: #999;">Aún no tienes movimientos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p style="font-size: 12px; color: #777; margin-top: 15px; text-align: center;">
+        * Las comisiones de red se acreditan instantáneamente tras la aprobación del depósito.
+    </p>
+</div>
+{% endblock %}

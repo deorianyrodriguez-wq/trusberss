@@ -1,0 +1,59 @@
+/* Colores de Trusberss */
+:root {
+    --primary: #1a1a1a;    /* Negro elegante */
+    --accent: #2196F3;     /* Azul financiero */
+    --success: #4CAF50;    /* Verde para retiros */
+    --warning: #FF9800;    /* Naranja para recargas */
+    --text: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    color: var(--text);
+}
+
+/* Estilo de las Tarjetas de Saldo */
+.balance-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Botones Profesionales */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary { background: var(--accent); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-warning { background: var(--warning); color: white; }
+
+/* Grid para los 10 Niveles VIP */
+.vip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    padding: 10px;
+}
+
+.vip-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}

@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto;">
+    <h2 style="text-align: center;">Retirar Saldo</h2>
+
+    <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <p><strong>Saldo Retirable:</strong> ${{ user.withdrawable_balance }}</p>
+        <p style="font-size: 12px; color: #555;">* Se aplicará una comisión del 3% al finalizar.</p>
+    </div>
+
+    <form action="/submit-withdrawal" method="POST">
+        <label>Tu Billetera (USDT BEP20):</label><br>
+        <input type="text" name="wallet" value="{{ user.wallet_address if user.wallet_address else '' }}"
+               placeholder="Pega tu dirección aquí" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+
+        <label>Monto a Retirar:</label><br>
+        <input type="number" name="amount" step="0.01" min="1" max="{{ user.withdrawable_balance }}"
+               placeholder="0.00" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+
+        <label>PIN de Seguridad (4 dígitos):</label><br>
+        <input type="password" name="pin" maxlength="4" pattern="\d{4}"
+               placeholder="****" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+        <p style="font-size: 11px; color: #777;">Si es tu primer retiro, este PIN se guardará como tu clave de cobro.</p>
+
+        <button type="submit" style="background: #607D8B; color: white; padding: 15px; border: none; border-radius: 5px; width: 100%; cursor: pointer; font-weight: bold;">
+            SOLICITAR RETIRO
+        </button>
+    </form>
+
+    <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px;">
+        <p style="font-size: 12px; text-align: center; color: #999;">
+            Recordatorio: Solo 1 retiro permitido por día. Reinicio 12:00 AM RD.
+        </p>
+    </div>
+</div>
+{% endblock %}

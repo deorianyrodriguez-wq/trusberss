@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: auto;">
+    <h2 style="text-align: center; color: #1a1a1a;">Mi Red de Inversión</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">Visualiza el crecimiento de tu equipo en los 3 niveles.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px;">
+        <div style="background: white; padding: 20px; border-radius: 12px; text-align: center; border-bottom: 4px solid #2196F3;">
+            <small style="color: #888;">Nivel 1 (15%)</small>
+            <h3 style="margin: 5px 0;">{{ level1 | length }}</h3>
+            <span style="font-size: 11px;">Directos</span>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 12px; text-align: center; border-bottom: 4px solid #4CAF50;">
+            <small style="color: #888;">Nivel 2 (2%)</small>
+            <h3 style="margin: 5px 0;">{{ level2 | length if level2 else 0 }}</h3>
+            <span style="font-size: 11px;">Indirectos</span>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 12px; text-align: center; border-bottom: 4px solid #FF9800;">
+            <small style="color: #888;">Nivel 3 (1%)</small>
+            <h3 style="margin: 5px 0;">{{ level3 | length if level3 else 0 }}</h3>
+            <span style="font-size: 11px;">Indirectos</span>
+        </div>
+    </div>
+
+    <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h4 style="margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px;">👥 Invitados Directos (Nivel 1)</h4>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+            <thead>
+                <tr style="text-align: left; color: #888; font-size: 13px;">
+                    <th style="padding: 10px;">Usuario</th>
+                    <th style="padding: 10px;">Fecha de Unión</th>
+                    <th style="padding: 10px; text-align: right;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in level1 %}
+                <tr style="border-bottom: 1px solid #f9f9f9;">
+                    <td style="padding: 12px; font-weight: 500;">{{ member.username }}</td>
+                    <td style="padding: 12px; color: #666; font-size: 12px;">{{ member.date_joined }}</td>
+                    <td style="padding: 12px; text-align: right;">
+                        <span style="background: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: bold;">
+                            ACTIVO
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" style="padding: 30px; text-align: center; color: #999;">
+                        Todavía no tienes invitados directos. <br>
+                        <a href="/dashboard" style="color: #2196F3; text-decoration: none;">¡Comparte tu link!</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 30px; background: #fff3e0; padding: 15px; border-radius: 10px; font-size: 12px; color: #e65100;">
+        <strong>Nota:</strong> Solo verás los nombres de tus referidos directos por privacidad. Las comisiones de los niveles 2 y 3 se acreditan automáticamente en tu historial.
+    </div>
+</div>
+{% endblock %}
