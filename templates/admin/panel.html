@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: auto;">
+    <h2 style="text-align: center;">Panel de Administración - Adriana</h2>
+
+    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <h3>Depósitos Pendientes por Aprobar</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f8f9fa; border-bottom: 2px solid #eee;">
+                    <th style="padding: 12px; text-align: left;">Usuario</th>
+                    <th style="padding: 12px; text-align: left;">Monto</th>
+                    <th style="padding: 12px; text-align: center;">Comprobante</th>
+                    <th style="padding: 12px; text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dep in pending_deposits %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px;">{{ dep.username }}</td>
+                    <td style="padding: 12px; font-weight: bold; color: #2e7d32;">${{ dep.amount }}</td>
+                    <td style="padding: 12px; text-align: center;">
+                        <a href="{{ url_for('static', filename='uploads/receipts/' + dep.screenshot_path) }}" target="_blank" style="color: #2196F3; font-size: 12px;">Ver Foto 👁️</a>
+                    </td>
+                    <td style="padding: 12px; text-align: center;">
+                        <a href="/admin/approve/{{ dep.id }}" style="background: #4CAF50; color: white; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-size: 12px;">Aprobar</a>
+                        <a href="/admin/reject/{{ dep.id }}" style="background: #f44336; color: white; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-size: 12px; margin-left: 5px;">Rechazar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="padding: 20px; text-align: center; color: #999;">No hay depósitos pendientes.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

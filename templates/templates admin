@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center;">Editar Usuario: {{ target_user.username }}</h2>
+
+    <form action="/admin/update-balance/{{ target_user.id }}" method="POST">
+        <label><strong>Capital de Inversión ($):</strong></label><br>
+        <input type="number" name="invested_capital" step="0.01" value="{{ target_user.invested_capital }}"
+               style="width: 100%; padding: 10px; margin: 10px 0 20px 0; border: 1px solid #ccc; border-radius: 5px;">
+
+        <label><strong>Saldo Retirable ($):</strong></label><br>
+        <input type="number" name="withdrawable_balance" step="0.01" value="{{ target_user.withdrawable_balance }}"
+               style="width: 100%; padding: 10px; margin: 10px 0 20px 0; border: 1px solid #ccc; border-radius: 5px;">
+
+        <button type="submit" style="background: #4CAF50; color: white; padding: 15px; width: 100%; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            GUARDAR CAMBIOS
+        </button>
+
+        <a href="/admin/panel" style="display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none;">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

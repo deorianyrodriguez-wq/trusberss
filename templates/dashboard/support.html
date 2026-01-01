@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #1a1a1a;">Centro de Soporte Trusberss</h2>
+    <p style="text-align: center; color: #666;">¿Tienes algún problema con tu VIP o retiro? Escríbenos.</p>
+
+    <div style="background: #fff3e0; padding: 15px; border-left: 5px solid #ff9800; margin-bottom: 20px;">
+        <small><strong>Nota:</strong> Las respuestas pueden tardar hasta 24 horas. Horario RD.</small>
+    </div>
+
+    <form action="/submit-ticket" method="POST">
+        <label>Asunto:</label><br>
+        <select name="subject" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 5px;">
+            <option value="deposito">Problema con Depósito</option>
+            <option value="vip">Problema con Nivel VIP</option>
+            <option value="retiro">Problema con Retiro / PIN</option>
+            <option value="otro">Otro motivo</option>
+        </select>
+
+        <label>Mensaje:</label><br>
+        <textarea name="message" rows="5" placeholder="Describe tu situación detalladamente..." required
+                  style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;"></textarea><br><br>
+
+        <button type="submit" style="background: #1a1a1a; color: white; padding: 12px; width: 100%; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+            ENVIAR TICKET
+        </button>
+    </form>
+</div>
+{% endblock %}
