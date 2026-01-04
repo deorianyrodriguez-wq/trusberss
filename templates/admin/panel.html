@@ -1,40 +1,81 @@
-{% extends "layout.html" %}
-
-{% block content %}
-<div style="max-width: 1000px; margin: auto;">
-    <h2 style="text-align: center;">Panel de Administración - Adriana</h2>
-
-    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-        <h3>Depósitos Pendientes por Aprobar</h3>
-        <table style="width: 100%; border-collapse: collapse;">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Panel de Administrador</h1>
+        <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+    </header>
+    <main>
+        <h2>Transacciones Pendientes</h2>
+        <table>
             <thead>
-                <tr style="background: #f8f9fa; border-bottom: 2px solid #eee;">
-                    <th style="padding: 12px; text-align: left;">Usuario</th>
-                    <th style="padding: 12px; text-align: left;">Monto</th>
-                    <th style="padding: 12px; text-align: center;">Comprobante</th>
-                    <th style="padding: 12px; text-align: center;">Acciones</th>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                    <th>Comprobante</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
-                {% for dep in pending_deposits %}
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 12px;">{{ dep.username }}</td>
-                    <td style="padding: 12px; font-weight: bold; color: #2e7d32;">${{ dep.amount }}</td>
-                    <td style="padding: 12px; text-align: center;">
-                        <a href="{{ url_for('static', filename='uploads/receipts/' + dep.screenshot_path) }}" target="_blank" style="color: #2196F3; font-size: 12px;">Ver Foto 👁️</a>
-                    </td>
-                    <td style="padding: 12px; text-align: center;">
-                        <a href="/admin/approve/{{ dep.id }}" style="background: #4CAF50; color: white; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-size: 12px;">Aprobar</a>
-                        <a href="/admin/reject/{{ dep.id }}" style="background: #f44336; color: white; padding: 5px 10px; border-radius: 5px; text-decoration: none; font-size: 12px; margin-left: 5px;">Rechazar</a>
-                    </td>
-                </tr>
-                {% else %}
+                {% for tx in pending_transactions %}
                 <tr>
-                    <td colspan="4" style="padding: 20px; text-align: center; color: #999;">No hay depósitos pendientes.</td>
+                    <td>{{ tx.profiles.username }}</td>
+                    <td>{{ tx.type }}</td>
+                    <td>${{ tx.amount }}</td>
+                    <td>
+                        {% if tx.proof_url %}
+                        <a href="{{ tx.proof_url }}" target="_blank">Ver</a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin.approve_transaction', tx_id=tx.id) }}">Aprobar</a>
+                        <a href="{{ url_for('admin.reject_transaction', tx_id=tx.id) }}">Rechazar</a>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
-    </div>
-</div>
-{% endblock %}
+
+        <h2>Gestión de Usuarios</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Balance Retirable</th>
+                    <th>Capital Invertido</th>
+                    <th>Bloqueado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in all_users %}
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <form action="{{ url_for('admin.update_balance', user_id=user.id) }}" method="post" style="display:inline;">
+                            <input type="number" name="new_balance" value="{{ user.withdrawable_balance }}">
+                            <button type="submit">Guardar</button>
+                        </form>
+                    </td>
+                    <td>${{ user.invested_capital }}</td>
+                    <td>{{ 'Sí' if user.is_blocked else 'No' }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.toggle_block', user_id=user.id) }}">
+                            {{ 'Desbloquear' if user.is_blocked else 'Bloquear' }}
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

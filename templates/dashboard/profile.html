@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Plataforma VIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Mi Perfil</h1>
+        <nav>
+            <a href="{{ url_for('user.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('user.team') }}">Equipo</a>
+            <a href="{{ url_for('user.orders') }}">Órdenes</a>
+            <a href="{{ url_for('user.profile') }}">Perfil</a>
+            <a href="{{ url_for('auth.logout') }}">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="profile-actions">
+            <a href="https://t.me/Revolucionariservicio" class="button">Servicio al Cliente</a>
+            <a href="{{ url_for('user.withdrawal_settings') }}" class="button">Configurar Retiro</a>
+            <a href="{{ url_for('user.financial_records') }}" class="button">Registro Financiero</a>
+        </section>
+
+        <section class="withdrawal-info">
+            <h3>Guardar Cuenta de Retiro</h3>
+            <form action="{{ url_for('user.save_withdrawal_account') }}" method="post">
+                <label for="usdt_wallet">Wallet USDT (BEP20)</label>
+                <input type="text" id="usdt_wallet" name="usdt_wallet" value="{{ user.usdt_wallet }}">
+
+                <label for="bank_account">Cuenta de Banco (Banreservas)</label>
+                <input type="text" id="bank_account" name="bank_account" value="{{ user.bank_account }}">
+
+                <button type="submit">Guardar</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

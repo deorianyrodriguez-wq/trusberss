@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Recarga - Plataforma VIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Confirmar Recarga de ${{ amount }}</h1>
+    </header>
+
+    <main>
+        <section class="payment-info">
+            <h3>Datos para el pago</h3>
+            {% if payment_method == 'bank' %}
+                <p><strong>Banco:</strong> Reservas</p>
+                <p><strong>Número de cuenta:</strong> 4258422667</p>
+                <p><strong>Nombre:</strong> Davison</p>
+            {% elif payment_method == 'usdt' %}
+                <p><strong>Red:</strong> BEP20</p>
+                <p><strong>Wallet:</strong> 0x3a7df3793aaab1d0c46e1341681c5a4592884557</p>
+                <p><strong>Bono:</strong> Recibirás un 5% adicional por recargar con USDT.</p>
+            {% endif %}
+        </section>
+
+        <section class="upload-proof">
+            <form action="{{ url_for('user.submit_recharge') }}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="amount" value="{{ amount }}">
+                <input type="hidden" name="payment_method" value="{{ payment_method }}">
+
+                <label for="proof">Subir Comprobante de Pago</label>
+                <input type="file" id="proof" name="proof" accept="image/*" required>
+
+                <button type="submit">Confirmar Recarga</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

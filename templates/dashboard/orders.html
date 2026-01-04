@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes - Plataforma VIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Mis Órdenes</h1>
+        <nav>
+            <a href="{{ url_for('user.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('user.team') }}">Equipo</a>
+            <a href="{{ url_for('user.orders') }}">Órdenes</a>
+            <a href="{{ url_for('user.profile') }}">Perfil</a>
+            <a href="{{ url_for('auth.logout') }}">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Mis Ganancias</h2>
+        <section class="earnings-summary">
+            <p>Beneficio diario: <strong>${{ daily_benefit }}</strong></p>
+            <p>Beneficio bruto acumulado: <strong>${{ user.withdrawable_balance + user.invested_capital }}</strong></p>
+        </section>
+
+        <section class="daily-collection">
+            <p>Ganancias de hoy:</p>
+            {% if can_collect %}
+            <form action="{{ url_for('user.collect_earnings') }}" method="post">
+                <button type="submit">Recolectar ${{ daily_benefit }}</button>
+            </form>
+            {% else %}
+            <p>Ya has recolectado tus ganancias de hoy.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
