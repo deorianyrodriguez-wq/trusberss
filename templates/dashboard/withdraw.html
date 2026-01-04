@@ -1,37 +1,48 @@
-{% extends "layout.html" %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirar Saldo - Plataforma VIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Retirar Saldo</h1>
+        <nav>
+            <a href="{{ url_for('user.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('user.team') }}">Equipo</a>
+            <a href="{{ url_for('user.orders') }}">Órdenes</a>
+            <a href="{{ url_for('user.profile') }}">Perfil</a>
+            <a href="{{ url_for('auth.logout') }}">Salir</a>
+        </nav>
+    </header>
 
-{% block content %}
-<div style="max-width: 500px; margin: auto;">
-    <h2 style="text-align: center;">Retirar Saldo</h2>
+    <main>
+        <section class="withdraw-form">
+            <form action="{{ url_for('user.submit_withdrawal') }}" method="post">
+                <p>Balance retirable: ${{ user.withdrawable_balance }}</p>
 
-    <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-        <p><strong>Saldo Retirable:</strong> ${{ user.withdrawable_balance }}</p>
-        <p style="font-size: 12px; color: #555;">* Se aplicará una comisión del 3% al finalizar.</p>
-    </div>
+                <label for="amount">Monto a retirar</label>
+                <input type="number" id="amount" name="amount" min="100" required>
 
-    <form action="/submit-withdrawal" method="POST">
-        <label>Tu Billetera (USDT BEP20):</label><br>
-        <input type="text" name="wallet" value="{{ user.wallet_address if user.wallet_address else '' }}"
-               placeholder="Pega tu dirección aquí" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                <label for="withdrawal_method">Método de Retiro</label>
+                <select id="withdrawal_method" name="withdrawal_method">
+                    {% if user.bank_account %}
+                    <option value="bank">Banco: {{ user.bank_account }}</option>
+                    {% endif %}
+                    {% if user.usdt_wallet %}
+                    <option value="usdt">USDT: {{ user.usdt_wallet }}</option>
+                    {% endif %}
+                </select>
 
-        <label>Monto a Retirar:</label><br>
-        <input type="number" name="amount" step="0.01" min="1" max="{{ user.withdrawable_balance }}"
-               placeholder="0.00" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                <p>Comisión: 5%</p>
+                <p>Horario de retiro: 12:00 PM - 5:00 PM</p>
+                <p>Solo se puede retirar las ganancias.</p>
 
-        <label>PIN de Seguridad (4 dígitos):</label><br>
-        <input type="password" name="pin" maxlength="4" pattern="\d{4}"
-               placeholder="****" required style="width: 100%; padding: 10px; margin-bottom: 15px;">
-        <p style="font-size: 11px; color: #777;">Si es tu primer retiro, este PIN se guardará como tu clave de cobro.</p>
-
-        <button type="submit" style="background: #607D8B; color: white; padding: 15px; border: none; border-radius: 5px; width: 100%; cursor: pointer; font-weight: bold;">
-            SOLICITAR RETIRO
-        </button>
-    </form>
-
-    <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px;">
-        <p style="font-size: 12px; text-align: center; color: #999;">
-            Recordatorio: Solo 1 retiro permitido por día. Reinicio 12:00 AM RD.
-        </p>
-    </div>
-</div>
-{% endblock %}
+                <button type="submit">Solicitar Retiro</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

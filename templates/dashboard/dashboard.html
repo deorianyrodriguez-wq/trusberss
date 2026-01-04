@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Plataforma VIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Plataforma VIP</h1>
+        <nav>
+            <a href="{{ url_for('user.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('user.team') }}">Equipo</a>
+            <a href="{{ url_for('user.orders') }}">Órdenes</a>
+            <a href="{{ url_for('user.profile') }}">Perfil</a>
+            <a href="{{ url_for('auth.logout') }}">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Planes VIP</h2>
+        <section class="vip-plans">
+            <!-- Aquí se cargarán dinámicamente los planes VIP -->
+            {% for plan in vip_plans %}
+            <div class="plan">
+                <h3>{{ plan.name }}</h3>
+                <p>Costo: ${{ plan.cost }}</p>
+                <p>Ganancia diaria: ${{ plan.daily_earning }}</p>
+                <p>Ganancia total: ${{ plan.total_earning }}</p>
+                <button>Seleccionar</button>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
